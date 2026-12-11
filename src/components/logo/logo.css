@@ -1,0 +1,14 @@
+.logo {
+	display: block;
+	background-color: currentColor;
+	-webkit-mask: var(--logo-src) center / contain no-repeat;
+	mask: var(--logo-src) center / contain no-repeat;
+}
+
+.logo--horizontal {
+	aspect-ratio: 3186 / 632;
+}
+
+.logo--empe {
+	aspect-ratio: 1644 / 1257;
+}

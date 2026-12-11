@@ -1,0 +1,80 @@
+.galeria {
+	position: relative;
+}
+
+.galeria__controles {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.6rem;
+	margin-bottom: 1.25rem;
+}
+
+.galeria__controles button {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	border: 2px solid var(--mata);
+	border-radius: 50%;
+	background: transparent;
+	cursor: pointer;
+}
+
+.galeria__controles button:hover {
+	background: var(--mata);
+	color: var(--papel);
+}
+
+.galeria__controles svg {
+	width: 22px;
+	height: 22px;
+}
+
+.galeria__trilho {
+	display: flex;
+	gap: 1.25rem;
+	margin: 0;
+	padding: 0 var(--respiro) 1rem;
+	list-style: none;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: var(--respiro);
+	scrollbar-width: thin;
+	scrollbar-color: var(--barro) transparent;
+	cursor: grab;
+}
+
+.galeria__trilho--arrastando {
+	cursor: grabbing;
+	scroll-snap-type: none;
+	user-select: none;
+}
+
+.galeria__item {
+	flex: none;
+	scroll-snap-align: start;
+}
+
+.galeria__item figure {
+	margin: 0;
+}
+
+.galeria__item img {
+	height: clamp(280px, 42vw, 440px);
+	width: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	border-radius: var(--raio-foto);
+	background: var(--palha);
+}
+
+.galeria__item--paisagem img {
+	aspect-ratio: 4 / 3;
+}
+
+.galeria__item figcaption {
+	max-width: 32ch;
+	margin-top: 0.7rem;
+	font-size: var(--t-pequeno);
+	font-weight: 500;
+}

@@ -1,0 +1,197 @@
+.jogo {
+	display: grid;
+	gap: 1.5rem;
+}
+
+.jogo__instrucao {
+	color: var(--seiva);
+	font-weight: 500;
+}
+
+.jogo__itens {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.jogo__item {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 48px;
+	padding: 0.45rem 1rem 0.45rem 0.6rem;
+	border: 2px solid rgba(234, 221, 205, 0.35);
+	border-radius: var(--raio-botao);
+	background: var(--mata-claro);
+	color: var(--papel);
+	font-weight: 600;
+	cursor: grab;
+	user-select: none;
+	transition:
+		border-color 0.2s ease,
+		background-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.jogo__item:hover {
+	border-color: var(--palha);
+}
+
+.jogo__item--selecionado {
+	border-color: var(--barro);
+	background: var(--palha);
+	color: var(--mata);
+}
+
+.jogo__item--arrastando {
+	position: relative;
+	z-index: 5;
+	cursor: grabbing;
+	box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+	transition: none;
+}
+
+.jogo__emoji {
+	display: grid;
+	place-items: center;
+	width: 1.9rem;
+	height: 1.9rem;
+	border-radius: 50%;
+	background: rgba(234, 221, 205, 0.16);
+	font-size: 1.15rem;
+	line-height: 1;
+}
+
+.jogo__destinos {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
+}
+
+.jogo__destino {
+	display: grid;
+	align-content: start;
+	gap: 0.75rem;
+	min-height: 150px;
+	padding: 1.1rem 1.25rem;
+	border: 3px dashed rgba(234, 221, 205, 0.45);
+	border-radius: 18px;
+	background: transparent;
+	color: var(--papel);
+	text-align: left;
+	cursor: pointer;
+	transition:
+		border-color 0.2s ease,
+		background-color 0.2s ease;
+}
+
+.jogo__destino-cabecalho {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-family: var(--fonte-titulo);
+	font-size: 1.35rem;
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.jogo__destino-cabecalho svg {
+	flex: none;
+	width: 1.6em;
+	height: 1.6em;
+}
+
+.jogo__destino--baldinho .jogo__destino-cabecalho svg {
+	color: var(--barro);
+}
+
+.jogo--escolhendo .jogo__destino,
+.jogo__destino--sob {
+	border-style: solid;
+	border-color: var(--palha);
+}
+
+.jogo--escolhendo .jogo__destino:hover,
+.jogo__destino--sob {
+	background: rgba(234, 221, 205, 0.1);
+}
+
+.jogo__pilha {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	font-size: 1.6rem;
+	line-height: 1;
+}
+
+.jogo__pilha span {
+	animation: cair 0.45s var(--ease-saida) both;
+}
+
+@keyframes cair {
+	from {
+		opacity: 0;
+		transform: translateY(-14px) scale(0.8);
+	}
+}
+
+.jogo__retorno {
+	min-height: 3.5rem;
+}
+
+.jogo__mensagem {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	max-width: 62ch;
+}
+
+.jogo__mensagem svg {
+	flex: none;
+	width: 1.8rem;
+	height: 1.8rem;
+	padding: 0.25rem;
+	border-radius: 50%;
+}
+
+.jogo__mensagem--certo svg {
+	background: var(--palha);
+	color: var(--mata);
+}
+
+.jogo__mensagem--errado svg {
+	background: var(--barro);
+	color: var(--papel);
+}
+
+.jogo__fim {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem 1.5rem;
+	font-size: var(--t-destaque);
+}
+
+.jogo__fim .botao {
+	color: var(--papel);
+}
+
+.jogo__fim .botao:hover {
+	background: var(--papel);
+	border-color: var(--papel);
+	color: var(--mata);
+}
+
+@media (max-width: 560px) {
+	.jogo__destino {
+		min-height: 120px;
+		padding: 0.9rem;
+	}
+
+	.jogo__destino-cabecalho {
+		font-size: 1.1rem;
+	}
+}

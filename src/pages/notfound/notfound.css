@@ -1,0 +1,25 @@
+.nao-encontrada {
+	display: grid;
+	align-content: space-between;
+	min-height: calc(100svh - var(--header-altura));
+	padding-top: clamp(3rem, 10vw, 7rem);
+	background: var(--papel);
+}
+
+.nao-encontrada h1 {
+	font-size: var(--t-h1);
+	line-height: 0.88;
+	max-width: 10ch;
+}
+
+.nao-encontrada p {
+	max-width: 40ch;
+	margin-block: 1.75rem 2rem;
+	font-size: var(--t-destaque);
+}
+
+.nao-encontrada__raizes {
+	height: clamp(120px, 18vw, 260px);
+	margin-top: 3rem;
+	color: var(--barro);
+}

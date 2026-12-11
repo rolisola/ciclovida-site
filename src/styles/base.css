@@ -1,0 +1,249 @@
+/*
+ * Tokens da Ciclo Vida.
+ * As cores foram medidas no logo oficial (verde-mata, barro e palha);
+ * húmus e seiva completam a paleta para as camadas "abaixo da terra".
+ */
+:root {
+	--mata: #0f3d32;
+	--mata-claro: #1b5243;
+	--barro: #b66049;
+	--barro-escuro: #9e4c37;
+	--palha: #eaddcd;
+	--papel: #f3ebe0;
+	--humus: #2a1d15;
+	--seiva: #b9c9b3;
+
+	--fonte-titulo: 'Baloo 2 Variable', 'Baloo 2', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+	--fonte-texto: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
+
+	/* escala tipográfica (razão ~1.333) */
+	--t-pequeno: 0.9375rem;
+	--t-corpo: 1.125rem;
+	--t-destaque: 1.375rem;
+	--t-h3: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+	--t-h2: clamp(2.375rem, 1.6rem + 3.4vw, 4.25rem);
+	--t-h1: clamp(3.25rem, 1.8rem + 6.4vw, 7.75rem);
+
+	--largura: 1240px;
+	--respiro: clamp(1.25rem, 4vw, 3rem);
+	--secao: clamp(4.5rem, 10vw, 8.5rem);
+
+	--header-altura: 84px;
+	--header-altura-compacta: 64px;
+
+	--raio-foto: 6px;
+	--raio-botao: 999px;
+
+	--ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	scroll-padding-top: calc(var(--header-altura-compacta) + 16px);
+}
+
+body {
+	margin: 0;
+	min-width: 320px;
+	background: var(--papel);
+	color: var(--mata);
+	font-family: var(--fonte-texto);
+	font-size: var(--t-corpo);
+	line-height: 1.5;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--fonte-titulo);
+	font-weight: 800;
+	line-height: 0.95;
+	letter-spacing: -0.015em;
+	margin: 0;
+	text-wrap: balance;
+}
+
+h3 {
+	font-weight: 700;
+	line-height: 1.05;
+}
+
+p {
+	margin: 0;
+	text-wrap: pretty;
+}
+
+a {
+	color: inherit;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 3px solid var(--barro);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+::selection {
+	background: var(--barro);
+	color: var(--papel);
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.pular-conteudo {
+	position: absolute;
+	left: 1rem;
+	top: -100px;
+	z-index: 100;
+	padding: 0.75rem 1.25rem;
+	background: var(--mata);
+	color: var(--papel);
+	border-radius: var(--raio-botao);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.pular-conteudo:focus {
+	top: 1rem;
+}
+
+/* o header é fixo: o conteúdo começa abaixo dele */
+main {
+	padding-top: var(--header-altura);
+}
+
+.conteudo {
+	width: min(100% - 2 * var(--respiro), var(--largura));
+	margin-inline: auto;
+}
+
+/* Botões: o principal leva ao WhatsApp, o secundário navega dentro do site */
+.botao {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.55em;
+	min-height: 52px;
+	padding: 0.7rem 1.5rem;
+	border: 2px solid transparent;
+	border-radius: var(--raio-botao);
+	font-family: var(--fonte-texto);
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.1;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease,
+		border-color 0.2s ease,
+		transform 0.15s ease;
+}
+
+.botao:active {
+	transform: scale(0.97);
+}
+
+.botao svg {
+	width: 1.3em;
+	height: 1.3em;
+	flex: none;
+}
+
+.botao--principal {
+	background: var(--barro-escuro);
+	color: var(--papel);
+}
+
+.botao--principal:hover {
+	background: var(--mata);
+}
+
+.botao--contorno {
+	border-color: currentColor;
+	background: transparent;
+}
+
+.botao--contorno:hover {
+	background: var(--mata);
+	border-color: var(--mata);
+	color: var(--papel);
+}
+
+.botao--claro {
+	background: var(--papel);
+	color: var(--mata);
+}
+
+.botao--claro:hover {
+	background: var(--palha);
+}
+
+.link-seta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	font-weight: 700;
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.25em;
+}
+
+.link-seta:hover {
+	text-decoration-color: var(--barro);
+}
+
+/* Títulos de seção: texto curto, grande, alinhado à esquerda */
+.titulo-secao {
+	font-size: var(--t-h2);
+	max-width: 16ch;
+}
+
+.intro-secao {
+	margin-top: 1.25rem;
+	max-width: 52ch;
+	font-size: var(--t-destaque);
+	line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

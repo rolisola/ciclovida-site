@@ -1,0 +1,14 @@
+{
+  "short_name": "Ciclo Vida",
+  "name": "Ciclo Vida | Compostagem e educação ambiental",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0f3d32",
+  "background_color": "#f3ebe0",
+  "description": "Coleta de resíduos orgânicos de bicicleta, compostagem e educação ambiental em Rio Claro/SP.",
+  "lang": "pt-BR",
+  "scope": "/"
+}

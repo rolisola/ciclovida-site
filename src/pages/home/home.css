@@ -1,0 +1,457 @@
+/* ================= abertura ================= */
+.abertura {
+	background: var(--papel);
+	padding-top: clamp(2rem, 6vw, 4.5rem);
+}
+
+.abertura__grade {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+	align-items: end;
+	gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.abertura h1 {
+	font-size: var(--t-h1);
+	line-height: 0.88;
+	letter-spacing: -0.025em;
+	max-width: 9ch;
+}
+
+.abertura__lead {
+	margin-top: clamp(1.5rem, 3vw, 2.25rem);
+	max-width: 44ch;
+	font-size: var(--t-destaque);
+	line-height: 1.45;
+}
+
+.abertura__acoes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.85rem;
+	margin-top: 2rem;
+}
+
+.abertura__foto {
+	position: relative;
+	margin: 0;
+	justify-self: end;
+	width: min(100%, 460px);
+}
+
+/* borda de cima rasgada, como as fotos dos cartazes da Ciclo Vida */
+.abertura__foto img {
+	width: 100%;
+	aspect-ratio: 943 / 911;
+	object-fit: cover;
+	clip-path: polygon(
+		0% 4%, 6% 2.2%, 11% 3.6%, 17% 1.2%, 24% 2.8%, 30% 0.8%, 37% 2.6%, 43% 1.4%, 50% 3.4%, 56% 1.6%,
+		62% 3%, 69% 0.6%, 75% 2.4%, 81% 1.4%, 88% 3.2%, 94% 1.8%, 100% 3.6%, 100% 100%, 0% 100%
+	);
+}
+
+.abertura__foto figcaption {
+	margin-top: 0.6rem;
+	font-size: var(--t-pequeno);
+	font-weight: 500;
+	color: var(--mata-claro);
+	text-align: right;
+}
+
+.abertura__selo {
+	position: absolute;
+	left: -2.5rem;
+	bottom: 2.5rem;
+	display: grid;
+	place-content: center;
+	width: 9.5rem;
+	aspect-ratio: 1;
+	padding: 1rem;
+	border-radius: 50%;
+	background: var(--barro-escuro);
+	color: var(--papel);
+	font-weight: 600;
+	line-height: 1.1;
+	text-align: center;
+	transform: rotate(-10deg);
+	box-shadow: 0 0 0 6px var(--papel);
+}
+
+.abertura__selo strong {
+	display: block;
+	font-family: var(--fonte-titulo);
+	font-size: 1.55rem;
+	font-weight: 800;
+	line-height: 0.95;
+	margin-bottom: 0.25rem;
+}
+
+/* as raízes crescem do chão para dentro da terra, uma vez, ao abrir a página */
+.abertura__solo {
+	height: clamp(150px, 24vw, 380px);
+	margin-top: clamp(2rem, 4vw, 3rem);
+	color: var(--barro);
+	animation: crescer 1.8s var(--ease-saida) 0.25s both;
+}
+
+@keyframes crescer {
+	from {
+		clip-path: inset(0 0 100% 0);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+/* ================= serviços ================= */
+.servicos {
+	padding-block: var(--secao);
+	background: var(--papel);
+}
+
+.servicos__grade {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	gap: clamp(2.5rem, 6vw, 6rem);
+	align-items: start;
+}
+
+.servicos__cabecalho {
+	position: sticky;
+	top: calc(var(--header-altura-compacta) + 2rem);
+}
+
+.servicos__lista {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.servico {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 1.25rem;
+	padding-block: 2rem;
+	border-top: 2px solid var(--palha);
+}
+
+.servico:first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.servico__icone {
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--palha);
+	color: var(--barro-escuro);
+}
+
+.servico__icone svg {
+	width: 28px;
+	height: 28px;
+}
+
+.servico h3 {
+	font-size: var(--t-h3);
+	margin-bottom: 0.6rem;
+}
+
+.servico p {
+	max-width: 52ch;
+	margin-bottom: 1rem;
+}
+
+/* ================= jogo ================= */
+.secao-jogo {
+	padding-block: var(--secao);
+	background: var(--mata);
+	color: var(--papel);
+}
+
+.secao-jogo__grade {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: clamp(2.5rem, 6vw, 5rem);
+	align-items: start;
+}
+
+.secao-jogo .titulo-secao {
+	max-width: 12ch;
+}
+
+.secao-jogo__guia {
+	margin-top: 1.75rem;
+}
+
+/* ================= manifesto ================= */
+.manifesto {
+	padding-block: var(--secao);
+	background: var(--barro-escuro);
+	color: var(--papel);
+}
+
+.manifesto__grade {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	grid-template-areas:
+		'pergunta pergunta'
+		'citacao texto';
+	gap: 2rem clamp(2.5rem, 6vw, 5rem);
+}
+
+.manifesto__pergunta {
+	grid-area: pergunta;
+	font-size: var(--t-h3);
+	font-weight: 700;
+	color: var(--palha);
+}
+
+.manifesto__citacao {
+	grid-area: citacao;
+	margin: 0;
+}
+
+.manifesto__citacao p {
+	font-family: var(--fonte-titulo);
+	font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+	font-weight: 800;
+	line-height: 0.98;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+}
+
+.manifesto__texto {
+	grid-area: texto;
+	align-self: end;
+	display: grid;
+	gap: 1rem;
+	max-width: 46ch;
+	font-size: 1.1875rem;
+}
+
+.manifesto__texto ul {
+	margin: 0;
+	padding-left: 1.2rem;
+	display: grid;
+	gap: 0.25rem;
+}
+
+.manifesto__texto li::marker {
+	color: var(--palha);
+}
+
+/* ================= galeria ================= */
+.por-ai {
+	padding-block: var(--secao) calc(var(--secao) * 0.8);
+	background: var(--papel);
+}
+
+.por-ai .titulo-secao {
+	max-width: 14ch;
+}
+
+.por-ai .galeria {
+	margin-top: -2rem;
+}
+
+.por-ai .galeria__controles {
+	width: min(100% - 2 * var(--respiro), var(--largura));
+	margin-inline: auto;
+	margin-bottom: 1.5rem;
+}
+
+.por-ai .galeria__trilho {
+	padding-left: max(var(--respiro), (100vw - var(--largura)) / 2);
+	scroll-padding-inline: max(var(--respiro), (100vw - var(--largura)) / 2);
+}
+
+/* ================= rede: equipe, parceiros, mídia ================= */
+.rede {
+	padding-block: var(--secao);
+	background: var(--palha);
+}
+
+.rede__equipe {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	align-items: center;
+	gap: clamp(2rem, 6vw, 5rem);
+}
+
+.rede__equipe img {
+	width: 100%;
+	aspect-ratio: 395 / 447;
+	object-fit: cover;
+	border-radius: var(--raio-foto);
+}
+
+.rede__botao {
+	margin-top: 2rem;
+}
+
+.rede__colunas {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 3rem clamp(2.5rem, 6vw, 5rem);
+	margin-top: clamp(4rem, 9vw, 6.5rem);
+}
+
+.rede__colunas h3 {
+	font-size: var(--t-h3);
+	margin-bottom: 1.25rem;
+}
+
+.rede__parceiros {
+	margin: 0;
+	display: grid;
+}
+
+.rede__parceiros div {
+	padding-block: 0.8rem;
+	border-top: 2px solid rgba(15, 61, 50, 0.14);
+}
+
+.rede__parceiros dt {
+	font-weight: 700;
+	font-size: 1.1875rem;
+}
+
+.rede__parceiros dd {
+	margin: 0.1rem 0 0;
+	color: var(--mata-claro);
+}
+
+.rede__midia {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.rede__midia li {
+	border-top: 2px solid rgba(15, 61, 50, 0.14);
+}
+
+.rede__midia a {
+	display: grid;
+	gap: 0.2rem;
+	padding-block: 0.9rem;
+	text-decoration: none;
+}
+
+.rede__veiculo {
+	font-size: var(--t-pequeno);
+	font-weight: 600;
+	color: var(--barro-escuro);
+}
+
+.rede__materia {
+	font-weight: 600;
+	font-size: 1.1875rem;
+	line-height: 1.3;
+}
+
+.rede__materia svg {
+	display: inline;
+	width: 1em;
+	height: 1em;
+	margin-left: 0.35rem;
+	vertical-align: -0.1em;
+}
+
+.rede__midia a:hover .rede__materia {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* ================= contato ================= */
+.contato {
+	padding-block: var(--secao);
+	background: var(--mata);
+	color: var(--papel);
+}
+
+.contato__grade {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	gap: clamp(2.5rem, 6vw, 5rem);
+	align-items: start;
+}
+
+.contato__canais {
+	list-style: none;
+	margin: 2rem 0 0;
+	padding: 0;
+	display: grid;
+	gap: 0.6rem;
+}
+
+.contato__canais a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-weight: 600;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.contato__canais a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.contato__canais svg {
+	flex: none;
+	width: 1.4em;
+	height: 1.4em;
+	color: var(--seiva);
+}
+
+/* ================= telas menores ================= */
+@media (max-width: 900px) {
+	.abertura__grade,
+	.servicos__grade,
+	.secao-jogo__grade,
+	.rede__equipe,
+	.rede__colunas,
+	.contato__grade {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.abertura__foto {
+		justify-self: center;
+		width: min(100%, 520px);
+		margin-top: 1rem;
+	}
+
+	.abertura__selo {
+		left: auto;
+		right: -0.5rem;
+		bottom: auto;
+		top: -1.5rem;
+		width: 8rem;
+	}
+
+	.abertura__selo strong {
+		font-size: 1.3rem;
+	}
+
+	.servicos__cabecalho {
+		position: static;
+	}
+
+	.manifesto__grade {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			'pergunta'
+			'citacao'
+			'texto';
+	}
+
+	.rede__equipe img {
+		max-width: 420px;
+	}
+}
