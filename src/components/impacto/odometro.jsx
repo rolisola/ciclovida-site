@@ -1,3 +1,5 @@
+'use client';
+
 import useInView from '../../hooks/useInView';
 
 const DIGITOS = '0123456789'.split('');

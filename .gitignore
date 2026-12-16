@@ -23,6 +23,9 @@ lerna-debug.log*
 dist
 dist-ssr
 build
+.next/
+out/
+next-env.d.ts
 *.local
 
 # Environment variables

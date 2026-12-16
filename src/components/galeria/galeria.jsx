@@ -1,4 +1,7 @@
+'use client';
+
 import { useRef } from 'react';
+import Image from 'next/image';
 import { TbArrowLeft, TbArrowRight } from 'react-icons/tb';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 import './galeria.css';
@@ -56,9 +59,9 @@ const Galeria = ({ fotos, titulo }) => {
 				aria-label={titulo}
 			>
 				{fotos.map(({ src, alt, legenda, formato }) => (
-					<li key={src} className={`galeria__item galeria__item--${formato ?? 'retrato'}`}>
+					<li key={legenda} className={`galeria__item galeria__item--${formato ?? 'retrato'}`}>
 						<figure>
-							<img src={src} alt={alt} loading="lazy" decoding="async" draggable="false" />
+							<Image src={src} alt={alt} draggable={false} sizes="(max-width: 768px) 80vw, 440px" />
 							<figcaption>{legenda}</figcaption>
 						</figure>
 					</li>

@@ -1,3 +1,5 @@
+'use client';
+
 import { useId, useState } from 'react';
 import { TbMinus, TbPlus } from 'react-icons/tb';
 import Odometro from './odometro';

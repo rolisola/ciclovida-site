@@ -1,37 +1,3 @@
-/* topo compartilhado pelas páginas internas */
-.pagina-topo {
-	padding-block: clamp(2.5rem, 7vw, 5.5rem);
-	background: var(--papel);
-}
-
-.pagina-topo__grade {
-	display: grid;
-	grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-	gap: clamp(2rem, 6vw, 5rem);
-	align-items: end;
-}
-
-.pagina-topo h1 {
-	font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.75rem);
-	line-height: 0.9;
-	max-width: 13ch;
-}
-
-.pagina-topo__lead {
-	margin-top: 1.75rem;
-	max-width: 48ch;
-	font-size: var(--t-destaque);
-	line-height: 1.45;
-}
-
-.pagina-topo__foto {
-	width: 100%;
-	aspect-ratio: 395 / 447;
-	object-fit: cover;
-	border-radius: var(--raio-foto);
-	transform: rotate(2deg);
-}
-
 .historia {
 	padding-block: var(--secao);
 	background: var(--palha);
@@ -109,6 +75,7 @@
 
 .chamada__grade img {
 	width: 100%;
+	height: auto;
 	aspect-ratio: 4 / 5;
 	object-fit: cover;
 	border-radius: var(--raio-foto);
@@ -119,15 +86,10 @@
 }
 
 @media (max-width: 900px) {
-	.pagina-topo__grade,
 	.historia__grade,
 	.manifesto-completo__grade,
 	.chamada__grade {
 		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.pagina-topo__foto {
-		max-width: 420px;
 	}
 
 	.chamada__grade img {

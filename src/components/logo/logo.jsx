@@ -1,5 +1,3 @@
-import logoHorizontal from '../../assets/brand/logo-horizontal.svg';
-import logoEmPe from '../../assets/brand/logo-wordmark.svg';
 import './logo.css';
 
 /**
@@ -7,7 +5,7 @@ import './logo.css';
  * Usa o SVG como máscara para herdar a cor do texto (currentColor).
  */
 const Logo = ({ variante = 'horizontal', className = '' }) => {
-	const src = variante === 'horizontal' ? logoHorizontal : logoEmPe;
+	const src = variante === 'horizontal' ? '/brand/logo-horizontal.svg' : '/brand/logo-wordmark.svg';
 
 	return (
 		<span

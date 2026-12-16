@@ -1,5 +1,8 @@
+'use client';
+
 import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { TbBrandWhatsapp } from 'react-icons/tb';
 import useCompactOnScroll from '../../hooks/useCompactOnScroll';
 import Logo from '../logo/logo';
@@ -15,6 +18,7 @@ const LINKS = [
 
 const Header = () => {
 	const [menuAberto, setMenuAberto] = useState(false);
+	const pathname = usePathname();
 	const { compact, scrolled } = useCompactOnScroll({ offset: 60, disabled: menuAberto });
 	const fecharMenu = () => setMenuAberto(false);
 
@@ -38,7 +42,7 @@ const Header = () => {
 				.join(' ')}
 		>
 			<div className="header__barra conteudo">
-				<Link to="/" className="header__logo" aria-label="Ciclo Vida, página inicial" onClick={fecharMenu}>
+				<Link href="/" className="header__logo" aria-label="Ciclo Vida, página inicial" onClick={fecharMenu}>
 					<Logo />
 				</Link>
 
@@ -55,19 +59,20 @@ const Header = () => {
 
 				<nav id="menu-principal" className="header__nav" aria-label="Principal">
 					<ul>
-						{LINKS.map(({ to, rotulo }) => (
-							<li key={to}>
-								<NavLink
-									to={to}
-									onClick={fecharMenu}
-									className={({ isActive }) =>
-										`header__link ${isActive && !to.includes('#') ? 'header__link--ativo' : ''}`
-									}
-								>
-									{rotulo}
-								</NavLink>
-							</li>
-						))}
+						{LINKS.map(({ to, rotulo }) => {
+							const ativo = !to.includes('#') && pathname === to;
+							return (
+								<li key={to}>
+									<Link
+										href={to}
+										onClick={fecharMenu}
+										className={`header__link ${ativo ? 'header__link--ativo' : ''}`}
+									>
+										{rotulo}
+									</Link>
+								</li>
+							);
+						})}
 					</ul>
 					<a
 						className="botao botao--principal header__cta"

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { TbBrandInstagram, TbBrandWhatsapp, TbMail, TbLink } from 'react-icons/tb';
 import Logo from '../logo/logo';
 import { CONTATO, whatsappLink } from '../../data/site';
@@ -15,10 +15,10 @@ const Footer = () => (
 			<nav className="rodape__coluna" aria-label="Páginas">
 				<h2 className="rodape__titulo">Páginas</h2>
 				<ul>
-					<li><Link to="/">Início</Link></li>
-					<li><Link to="/#servicos">Serviços</Link></li>
-					<li><Link to="/baldinho">Guia do baldinho</Link></li>
-					<li><Link to="/quem-somos">Quem somos</Link></li>
+					<li><Link href="/">Início</Link></li>
+					<li><Link href="/#servicos">Serviços</Link></li>
+					<li><Link href="/baldinho">Guia do baldinho</Link></li>
+					<li><Link href="/quem-somos">Quem somos</Link></li>
 				</ul>
 			</nav>
 

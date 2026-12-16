@@ -1,3 +1,5 @@
+'use client';
+
 import { useRef, useState } from 'react';
 import { TbBucket, TbRecycle, TbRefresh, TbCheck, TbX } from 'react-icons/tb';
 import './sortinggame.css';

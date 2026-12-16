@@ -1,4 +1,7 @@
+'use client';
+
 import { useState } from 'react';
+import Image from 'next/image';
 import { TbArrowLeft, TbArrowRight } from 'react-icons/tb';
 import './teamdeck.css';
 
@@ -48,7 +51,13 @@ const TeamDeck = ({ pessoas }) => {
 							aria-hidden={posicao === 0 ? undefined : true}
 							aria-label={`${pessoa.nome}, ${pessoa.papel}. Ver o próximo cartão`}
 						>
-							<img src={pessoa.cartao} alt="" draggable="false" loading={posicao < 2 ? 'eager' : 'lazy'} />
+							<Image
+								src={pessoa.cartao}
+								alt=""
+								draggable={false}
+								loading={posicao < 2 ? 'eager' : 'lazy'}
+								sizes="(max-width: 820px) 340px, 400px"
+							/>
 						</button>
 					))
 					.reverse()}

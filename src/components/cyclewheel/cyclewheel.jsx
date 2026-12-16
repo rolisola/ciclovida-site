@@ -1,4 +1,7 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { ETAPAS_DO_CICLO } from '../../data/site';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 import Icone from '../icone/icone';
@@ -135,7 +138,7 @@ const CycleWheel = () => {
 						{ETAPAS_DO_CICLO.map((etapa, i) => (
 							<li key={etapa.id} className={`ciclo__etapa ${i === ativa ? 'ciclo__etapa--ativa' : ''}`}>
 								<figure className="ciclo__foto">
-									<img src={etapa.foto} alt="" loading="lazy" decoding="async" />
+									<Image src={etapa.foto} alt="" sizes="(max-width: 860px) 96px, 28vw" />
 								</figure>
 								<div className="ciclo__texto">
 									<p className="ciclo__numero">{i + 1}</p>

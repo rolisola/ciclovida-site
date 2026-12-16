@@ -1,8 +1,5 @@
-import rootsSvg from '../../assets/brand/roots.svg?raw';
+import { ROOTS_PATH, ROOTS_VIEWBOX } from '../../assets/brand/rootsData';
 import './roots.css';
-
-const [, , largura, altura] = rootsSvg.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
-const caminho = rootsSvg.match(/ d="([^"]+)"/)[1];
 
 /**
  * As raízes do logo da Ciclo Vida. Ficam no limite entre a superfície
@@ -12,12 +9,12 @@ const caminho = rootsSvg.match(/ d="([^"]+)"/)[1];
 const Roots = ({ className = '' }) => (
 	<svg
 		className={`raizes ${className}`}
-		viewBox={`0 0 ${largura} ${altura}`}
+		viewBox={ROOTS_VIEWBOX}
 		preserveAspectRatio="xMidYMin slice"
 		aria-hidden="true"
 		focusable="false"
 	>
-		<path d={caminho} fill="currentColor" fillRule="evenodd" />
+		<path d={ROOTS_PATH} fill="currentColor" fillRule="evenodd" />
 	</svg>
 );
 

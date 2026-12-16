@@ -1,3 +1,5 @@
+'use client';
+
 import { useId, useState } from 'react';
 import { TbBrandWhatsapp } from 'react-icons/tb';
 import { SERVICOS, whatsappLink } from '../../data/site';

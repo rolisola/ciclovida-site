@@ -42,6 +42,7 @@
 /* borda de cima rasgada, como as fotos dos cartazes da Ciclo Vida */
 .abertura__foto img {
 	width: 100%;
+	height: auto;
 	aspect-ratio: 943 / 911;
 	object-fit: cover;
 	clip-path: polygon(
@@ -165,28 +166,6 @@
 	margin-bottom: 1rem;
 }
 
-/* ================= jogo ================= */
-.secao-jogo {
-	padding-block: var(--secao);
-	background: var(--mata);
-	color: var(--papel);
-}
-
-.secao-jogo__grade {
-	display: grid;
-	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-	gap: clamp(2.5rem, 6vw, 5rem);
-	align-items: start;
-}
-
-.secao-jogo .titulo-secao {
-	max-width: 12ch;
-}
-
-.secao-jogo__guia {
-	margin-top: 1.75rem;
-}
-
 /* ================= manifesto ================= */
 .manifesto {
 	padding-block: var(--secao);
@@ -284,6 +263,7 @@
 
 .rede__equipe img {
 	width: 100%;
+	height: auto;
 	aspect-ratio: 395 / 447;
 	object-fit: cover;
 	border-radius: var(--raio-foto);
@@ -414,7 +394,6 @@
 @media (max-width: 900px) {
 	.abertura__grade,
 	.servicos__grade,
-	.secao-jogo__grade,
 	.rede__equipe,
 	.rede__colunas,
 	.contato__grade {
